@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kanban</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Boards</h2>
+        <div class="sidebar-actions">
+          <button id="add-board" class="ghost" title="Add board">+ New</button>
+          <button id="delete-board" class="danger ghost" title="Delete current board">Delete</button>
+        </div>
+      </div>
+
+      <ul id="board-list" class="board-list" aria-label="Boards"></ul>
+
+      <div class="import-export">
+        <button id="export-json" title="Export boards to JSON">Export</button>
+        <button id="import-json" title="Import boards from JSON">Import</button>
+        <input id="file-input" type="file" accept="application/json,.json" hidden />
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="toolbar">
+        <h1 id="board-title" class="board-title" spellcheck="false">Loading…</h1>
+        <div class="toolbar-actions">
+          <button id="add-column" class="ghost" title="Add a column">+ Column</button>
+          <button id="add-multi-columns" class="ghost" title="Add multiple columns">+ Many Columns</button>
+        </div>
+      </header>
+
+      <section id="columns" class="columns" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <dialog id="batch-dialog">
+    <form method="dialog" class="batch-form" onsubmit="return false;">
+      <h3 id="batch-title">Batch add</h3>
+      <textarea id="batch-text" rows="10" placeholder="One item per line…"></textarea>
+      <div class="batch-actions">
+        <button id="batch-confirm">Add</button>
+        <button value="cancel" class="ghost">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
